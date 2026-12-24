@@ -1,4 +1,8 @@
-import { createSampleClaims, createSampleItems } from '../data/sampleData';
+import {
+  SAMPLE_IMAGE_MAP,
+  createSampleClaims,
+  createSampleItems,
+} from '../data/sampleData';
 import type { ClaimRecord, LostFoundItem, UserPreferences } from '../types';
 
 const ITEMS_KEY = 'foundit_items_v1';
@@ -13,15 +17,26 @@ export const DEFAULT_PREFS: UserPreferences = {
 };
 
 export function loadItems(): LostFoundItem[] {
+  if (typeof window === 'undefined') return createSampleItems();
   try {
-    const raw = localStorage.getItem(ITEMS_KEY);
+    const raw = window.localStorage.getItem(ITEMS_KEY);
     if (raw === null) {
       const sample = createSampleItems();
       saveItems(sample);
       return sample;
     }
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return [];
+    let migrated = false;
+    const normalized = parsed.map((item: LostFoundItem) => {
+      if (item?.photoDataUrl && SAMPLE_IMAGE_MAP[item.photoDataUrl]) {
+        migrated = true;
+        return { ...item, photoDataUrl: SAMPLE_IMAGE_MAP[item.photoDataUrl] };
+      }
+      return item;
+    });
+    if (migrated) saveItems(normalized);
+    return normalized;
   } catch {
     return createSampleItems();
   }

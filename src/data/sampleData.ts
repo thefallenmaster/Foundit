@@ -1,8 +1,22 @@
+import bottleImg from '../assets/images/item_bottle_1798097371988.jpg';
+import calculatorImg from '../assets/images/item_calculator_1798097372826.jpg';
+import earbudsImg from '../assets/images/item_earbuds_1798097372160.jpg';
+import notebookImg from '../assets/images/item_notebook_1798097373361.jpg';
+import umbrellaImg from '../assets/images/item_umbrella_1798097372855.jpg';
 import type { ClaimRecord, LostFoundItem } from '../types';
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 const MIN = 60 * 1000;
+
+/** Maps legacy root-relative sample image URLs to Vite-bundled asset URLs. */
+export const SAMPLE_IMAGE_MAP: Record<string, string> = {
+  '/src/assets/images/item_calculator_1798097372826.jpg': calculatorImg,
+  '/src/assets/images/item_bottle_1798097371988.jpg': bottleImg,
+  '/src/assets/images/item_earbuds_1798097372160.jpg': earbudsImg,
+  '/src/assets/images/item_umbrella_1798097372855.jpg': umbrellaImg,
+  '/src/assets/images/item_notebook_1798097373361.jpg': notebookImg,
+};
 
 export function createSampleItems(): LostFoundItem[] {
   const now = Date.now();
@@ -38,7 +52,7 @@ export function createSampleItems(): LostFoundItem[] {
       createdAt: now - 2 * HOUR,
       description:
         'Matte black ClassWiz calculator left beside a power outlet after the afternoon slot. Screen and keys are intact; slide-on cover is attached.',
-      photoDataUrl: '/src/assets/images/item_calculator_1798097372826.jpg',
+      photoDataUrl: calculatorImg,
       verificationQuestion: 'What small sticker or initials are written inside the slide cover?',
       posterName: 'Aarav',
       posterDepartment: 'ECE',
@@ -57,7 +71,7 @@ export function createSampleItems(): LostFoundItem[] {
       createdAt: now - 5 * HOUR,
       description:
         'Unbranded brushed stainless steel insulated bottle with a matte black loop cap. Small dent near the bottom rim and faint scratches on one side.',
-      photoDataUrl: '/src/assets/images/item_bottle_1798097371988.jpg',
+      photoDataUrl: bottleImg,
       posterName: 'Rohan',
       posterDepartment: 'Mech',
       contactPreference: 'masked-contact',
@@ -76,7 +90,7 @@ export function createSampleItems(): LostFoundItem[] {
       createdAt: now - 8 * HOUR,
       description:
         'White charging case with both earbuds inside. Found tucked near the armrest after the morning seminar. I will bring it to the auditorium desk once verified.',
-      photoDataUrl: '/src/assets/images/item_earbuds_1798097372160.jpg',
+      photoDataUrl: earbudsImg,
       verificationQuestion: 'What Bluetooth device name appears when you pair these earbuds?',
       posterName: 'Priya',
       posterDepartment: 'Biotech',
@@ -95,7 +109,7 @@ export function createSampleItems(): LostFoundItem[] {
       createdAt: now - 1 * DAY,
       description:
         'Folded matte black umbrella with a dark wooden curved handle left on the bench after the 5:15 PM bus departed. Fabric is clean and fully working.',
-      photoDataUrl: '/src/assets/images/item_umbrella_1798097372855.jpg',
+      photoDataUrl: umbrellaImg,
       verificationQuestion: 'What is printed or stitched on the velcro fastener strap?',
       posterName: 'You',
       posterDepartment: 'CSE',
@@ -149,7 +163,7 @@ export function createSampleItems(): LostFoundItem[] {
       createdAt: now - 4 * DAY,
       description:
         'Navy blue spiral-bound A4 notebook with a black gel pen clipped to the side. Contains neat eigenvalue and vector space lecture notes.',
-      photoDataUrl: '/src/assets/images/item_notebook_1798097373361.jpg',
+      photoDataUrl: notebookImg,
       verificationQuestion: 'Which textbook title is written on the top of page 1?',
       posterName: 'Karthik',
       posterDepartment: 'Math',
